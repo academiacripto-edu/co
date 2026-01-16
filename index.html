@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Cripto - Oferta Aniversario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gold: #f3ba2f;
+            --dark-bg: #0b0e11;
+            --card-bg: #1e2329;
+            --text-white: #eaecef;
+            --accent-red: #f6465d;
+            --fb-blue: #1877F2;
+            --soft-gray: #848e9c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        header {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1e2329 0%, #0b0e11 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .logo {
+            width: 160px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(243, 186, 47, 0.3));
+        }
+
+        .promo-tag {
+            background: var(--accent-red);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 10px; line-height: 1.1; }
+        
+        .price-container {
+            margin: 25px 0;
+            padding: 25px;
+            border: 2px dashed var(--primary-gold);
+            border-radius: 15px;
+            background: rgba(243, 186, 47, 0.05);
+        }
+
+        .old-price { text-decoration: line-through; color: var(--soft-gray); font-size: 1.3rem; }
+        .new-price { font-size: 3.5rem; font-weight: 900; color: var(--primary-gold); display: block; }
+
+        /* Countdown */
+        .countdown { display: flex; gap: 10px; margin: 20px 0; }
+        .time-box {
+            background: var(--card-bg);
+            padding: 12px;
+            min-width: 80px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        .time-box span { display: block; font-size: 1.8rem; font-weight: 900; color: var(--primary-gold); }
+        .time-box label { font-size: 0.7rem; text-transform: uppercase; color: var(--soft-gray); }
+
+        /* Botones */
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 350px; margin-top: 20px; }
+        .btn {
+            text-decoration: none;
+            padding: 18px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-ws { background-color: #25d366; color: black; }
+        .btn-fb { background-color: var(--fb-blue); color: white; }
+        .btn-info { background-color: transparent; color: var(--primary-gold); border: 1px solid var(--primary-gold); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); opacity: 0.9; }
+
+        /* Sección Programa */
+        .program-section {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 40px;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .info-card h3 { color: var(--primary-gold); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .info-card ul { list-style: none; }
+        .info-card ul li { margin-bottom: 10px; color: #ced4da; position: relative; padding-left: 20px; }
+        .info-card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--primary-gold); font-weight: bold; }
+
+        .schedule-banner {
+            background: linear-gradient(90deg, #1e2329, #2b3139);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        footer { padding: 40px; text-align: center; color: var(--soft-gray); font-size: 0.9rem; border-top: 1px solid #1e2329; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .new-price { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="Academia Cripto Logo" class="logo">
+        <div class="promo-tag">¡CELEBRAMOS NUESTRO 1ER ANIVERSARIO!</div>
+        
+        <h1>Inversión Consciente: Aprende y Protege tu Capital</h1>
+        <p style="color: var(--primary-gold); font-weight: bold; font-size: 1.2rem;">70% DE DESCUENTO POR TIEMPO LIMITADO</p>
+
+        <div class="price-container">
+            <span class="old-price">Antes: $700.000 COP</span>
+            <span class="new-price">$209.000 COP</span>
+        </div>
+
+        <p>Tú futuro financiero te espera el: <strong>16 de Febrero</strong></p>
+
+        <div id="timer" class="countdown">
+            </div>
+
+        <div class="btn-group">
+            <a href="https://wa.me/573216284300?text=Hola!%20Quiero%20aprovechar%20el%20descuento%20de%20aniversario" class="btn btn-ws" target="_blank">
+                <i class="fab fa-whatsapp"></i> ASEGURAR MI CUPO YA
+            </a>
+            
+            <a href="#programa" class="btn btn-info">
+                <i class="fas fa-graduation-cap"></i> VER PROGRAMA EDUCATIVO
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61555969974188" class="btn btn-fb" target="_blank">
+                <i class="fab fa-facebook"></i> SÍGUENOS EN FACEBOOK
+            </a>
+        </div>
+    </header>
+
+    <section id="programa" class="program-section">
+        <h2 class="section-title">¿Qué vas a aprender?</h2>
+        
+        <div class="grid-info">
+            <div class="info-card">
+                <h3><i class="fas fa-chalkboard-teacher"></i> Metodología VIP</h3>
+                <ul>
+                    <li>Clases privadas y 100% en tiempo real.</li>
+                    <li>Ruta desde nivel Cero hasta Intermedio.</li>
+                    <li>Acompañamiento personalizado.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-shield-alt"></i> Seguridad y Análisis</h3>
+                <ul>
+                    <li>Aprende a identificar y evitar estafas.</li>
+                    <li>Entiende el poder real de Bitcoin.</li>
+                    <li>Domina el ecosistema Blockchain y Cripto.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-book"></i> Recursos Incluidos</h3>
+                <ul>
+                    <li>Glosario de conceptos clave.</li>
+                    <li>Guías prácticas de trabajo por módulo.</li>
+                    <li>Material de apoyo exclusivo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="schedule-banner">
+            <p><strong>Intensidad:</strong> 20 Horas de formación de alto valor</p>
+            <p><strong>Horario:</strong> Martes y Jueves | 7:00 PM (4 horas semanales)</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="https://wa.me/573216284300?text=Hola!%20Vengo%20del%20programa%20educativo%20y%20quiero%20inscribirme" class="btn btn-ws" style="max-width: 300px; margin: 0 auto;">
+                ¡QUIERO EMPEZAR!
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Academia Cripto &copy; 2026 - Colombia<br>Inversión segura, educación real para el mundo digital.</p>
+    </footer>
+
+    <script>
+        const targetDate = new Date("Feb 16, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const gap = targetDate - now;
+
+            if (gap < 0) {
+                document.getElementById("timer").innerHTML = "<h3 style='color:var(--accent-red)'>¡OFERTA FINALIZADA!</h3>";
+                return;
+            }
+
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            const d = Math.floor(gap / day);
+            const h = Math.floor((gap % day) / hour);
+            const m = Math.floor((gap % hour) / minute);
+            const s = Math.floor((gap % minute) / second);
+
+            document.getElementById("timer").innerHTML = `
+                <div class="time-box"><span>${d}</span><label>Días</label></div>
+                <div class="time-box"><span>${h}</span><label>Horas</label></div>
+                <div class="time-box"><span>${m}</span><label>Min</label></div>
+                <div class="time-box"><span>${s}</span><label>Seg</label></div>
+            `;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
